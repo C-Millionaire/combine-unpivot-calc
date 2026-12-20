@@ -14,5 +14,5 @@ echo "D=$disp PIPE=$pipe X=$X L=$L" > out/env
 rc=0
 [ -n "${GUIONLY:-}" ] || { python3 test_lo.py $pipe "$PWD/out/work" || rc=1; }
 if [ -n "${GUI:-}${GUIONLY:-}" ]; then DISPLAY=$disp timeout 150 python3 gui.py $pipe || rc=1; fi
-if [ -z "${KEEP:-}" ]; then kill $L $X 2>/dev/null; pkill -f "UserInstallation=file://$P" ; fi
+if [ -z "${KEEP:-}" ]; then pkill -f -- "-env:UserInstallation=file://$P"; kill $L $X 2>/dev/null ; fi
 exit $rc
