@@ -5,7 +5,7 @@
 - **Tags:** Calc, Extensions, Python
 - **Homepage:** https://c-millionaire.github.io/combine-sheets-libreoffice-calc.html
 - **Repository:** https://github.com/C-Millionaire/combine-unpivot-calc
-- **Release:** 1.0.1, MIT, all operating systems (pure Python), minimum LibreOffice 24.8
+- **Release:** 1.0.1, MIT, all operating systems (pure Python), minimum LibreOffice 25.2 in the form (it has no 24.8 option; the file itself allows 24.8)
 - **Release description:** Works with LibreOffice 24.8 and newer, and fixes the keyboard in the Combine files dialog.
 
 ## Description
