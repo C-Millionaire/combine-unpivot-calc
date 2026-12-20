@@ -1,0 +1,1 @@
+Combine many sheets or files into one sheet, or turn a wide table into a long one. Results go to a new sheet, and your existing sheets are not changed. Made with AI assistance.
