@@ -3,8 +3,10 @@
 - **Title:** Combine & Unpivot for Calc
 - **Short description:** Combine many sheets or files into one sheet, matching columns by heading, or turn a wide table into a long one. Your existing sheets are not changed.
 - **Tags:** Calc, Extensions, Python
-- **Homepage:** https://c-millionaire.github.io/
-- **Release:** 1.0.0, MIT, all operating systems (pure Python), minimum LibreOffice 26.8 (the only version tested)
+- **Homepage:** https://c-millionaire.github.io/combine-sheets-libreoffice-calc.html
+- **Repository:** https://github.com/C-Millionaire/combine-unpivot-calc
+- **Release:** 1.0.1, MIT, all operating systems (pure Python), minimum LibreOffice 24.8
+- **Release description:** Works with LibreOffice 24.8 and newer, and fixes the keyboard in the Combine files dialog.
 
 ## Description
 Three tools for Calc, under Tools > Add-Ons > Combine & Unpivot:
@@ -22,7 +24,8 @@ Good to know:
 - The menus and dialogs are in English.
 - Works offline. Nothing is sent anywhere.
 
-Made with AI assistance and tested in LibreOffice 26.8 on Linux. Other versions and systems have not been tested. Free, MIT licence. Published by Plain Sheets.
+Made with AI assistance. Tested on Linux with LibreOffice 24.8, 25.2, 25.8 and 26.8. Windows and macOS have not been tested. Free, MIT licence. Published by Plain Sheets.
 
 ## Release notes
-First release. Tested in LibreOffice 26.8 on Linux only.
+- Now installs on LibreOffice 24.8 and newer (1.0.0 needed 26.8). Tested on Linux with 24.8, 25.2, 25.8 and 26.8. Windows and macOS have not been tested.
+- Fixed: in older versions, the Combine files dialog could ignore the keyboard.

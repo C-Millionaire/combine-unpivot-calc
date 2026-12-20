@@ -9,8 +9,8 @@ Results always go to a new sheet. Existing sheets and files are not changed.
 
 ![Combined result](listing/1-combined-result.png)
 
-**Install:** download the `.oxt` from `dist/`, then Tools > Extensions > Add. Needs LibreOffice 26.8, the only version tested (on Linux).
+**Install:** download the `.oxt` from `dist/`, then Tools > Extensions > Add. Needs LibreOffice 24.8 or newer. Tested on Linux with 24.8, 25.2, 25.8 and 26.8.
 
-**Build:** `./build.sh`. **Test:** `python3 test/test_core.py`, then `GUI=1 test/run_lo.sh` (needs Xvfb, xdotool, xfwm4, ImageMagick, openpyxl and LibreOffice with a GTK backend; uses a throwaway profile).
+**Build:** `./build.sh`. **Test:** `python3 test/test_core.py`, then `GUI=1 test/run_lo.sh` (or `test/all.sh` to include versions unpacked in `~/opt/lo-old`) (needs Xvfb, xdotool, xfwm4, ImageMagick, openpyxl and LibreOffice with a GTK backend; uses a throwaway profile).
 
 Made with AI assistance (Claude). MIT licence, see `ext/LICENSE`.

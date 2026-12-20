@@ -378,7 +378,8 @@ class Main(unohelper.Base, XJobExecutor, XServiceInfo):
         paths = sorted((uno.fileUrlToSystemPath(u) for u in urls), key=lambda p: os.path.basename(p).casefold())
         if not paths:
             return None
-        got = SheetsDialog(self.ctx, self.window, [os.path.basename(p) for p in paths], True).run()
+        got = SheetsDialog(self.ctx, self.window, [os.path.basename(p) for p in paths], True).run(
+            lambda dlg: dlg.getControl('ok').setFocus())    # after the file picker the keyboard could be left nowhere
         if got is None:
             return None
         return run_combine(self.ctx, doc, files=paths, headers=got[1], source=got[2])[1]
