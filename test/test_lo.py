@@ -75,6 +75,14 @@ try:
     try: m.run_combine(ctx, d, sheets=['Empty']); ok('nothing to combine', False)
     except m.Problem as x: ok('nothing to combine', 'Nothing' in str(x))
 
+    # the other file types, written by LibreOffice itself
+    for ext, flt in (('ods', 'calc8'), ('xls', 'MS Excel 97')):
+        q = new(); z = q.Sheets.getByIndex(0); fill(z, [['When', 'Qty'], [46000, 'F:=2+3']]); fmt(q, z.getCellRangeByName('A2'), 'YYYY-MM-DD')
+        q.storeToURL(uno.systemPathToFileUrl(p('t.' + ext)), m.props(FilterName=flt)); q.close(True)
+        before = open(p('t.' + ext), 'rb').read(); sx, _ = m.run_combine(ctx, d, files=[p('t.' + ext)])
+        ok(ext + ' file', data(sx)[1][1:] == (46000.0, 5.0) and sx.getCellByPosition(1, 1).String == '2025-12-09', (data(sx), sx.getCellByPosition(1, 1).String))
+        ok(ext + ' file unchanged', open(p('t.' + ext), 'rb').read() == before)
+
     # unpivot, with dates as headings
     S.insertNewByName('Wide', S.Count); w = S.getByName('Wide')
     fill(w, [['Region', 46023, 46054], ['EU', 1, ''], ['US', 3, 4]]); fmt(d, w.getCellRangeByName('B1:C1'), 'MMM YYYY'); fmt(d, w.getCellRangeByName('B2:C3'), '0.0')
@@ -91,7 +99,7 @@ try:
     S.insertNewByName('Big', S.Count); g = S.getByName('Big')
     g.getCellRangeByPosition(0, 0, 9, 50000).setDataArray(tuple([tuple('h%d' % i for i in range(10))] + [tuple(float(r * i) for i in range(10)) for r in range(50000)]))
     fmt(d, g.getCellRangeByName('A2:A50001'), 'YYYY-MM-DD'); fmt(d, g.getCellRangeByName('C2:C50001'), '0.00')
-    t = time.time(); s4, _ = m.run_combine(ctx, d, sheets=['Big', 'Big']); print('100,000 rows x 10 columns: %.1f s' % (time.time() - t))
+    t = time.time(); s4, _ = m.run_combine(ctx, d, sheets=['Big', 'Big']); os.environ.get('TIMING') and print('100,000 rows x 10 columns: %.1f s' % (time.time() - t))
     ok('big result complete', len(data(s4)) == 100001); ok('big result keeps formats', s4.getCellByPosition(3, 100000).String == '99998.00', s4.getCellByPosition(3, 100000).String)
     d.close(True)
 except Exception: traceback.print_exc(); fails += 1
